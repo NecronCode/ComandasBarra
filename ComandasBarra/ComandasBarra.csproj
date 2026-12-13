@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <!-- Las imágenes se incrustan en el programa (Resource) para poder usarlas con rutas pack:// -->
+  <ItemGroup>
+    <Resource Include="Assets\**\*.jpg" />
+    <Resource Include="Assets\**\*.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ComponentesGC\ComponentesGC.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,91 @@
+<UserControl x:Class="ComponentesGC.CampoBusqueda"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Raiz">
+
+    <UserControl.Resources>
+        <!-- Botón «×» para borrar el texto: solo el símbolo -->
+        <Style x:Key="BotonBorrar" TargetType="Button">
+            <Setter Property="Foreground" Value="#6B7280"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent" Padding="8,4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <!-- Sin texto, el botón se oculta -->
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Texto, ElementName=Raiz}" Value="">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Border CornerRadius="22"
+            BorderBrush="#C9CED6"
+            BorderThickness="1"
+            Background="White"
+            Height="44"
+            Padding="14,0,6,0">
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Lupa -->
+            <TextBlock Grid.Column="0"
+                       Text="&#xE721;"
+                       FontFamily="Segoe MDL2 Assets"
+                       FontSize="14"
+                       Foreground="#6B7280"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+
+            <!-- Texto que escribe el usuario (Texto se actualiza con cada tecla) -->
+            <TextBox x:Name="CajaTexto"
+                     Grid.Column="1"
+                     Text="{Binding Texto, ElementName=Raiz, UpdateSourceTrigger=PropertyChanged}"
+                     BorderThickness="0"
+                     Background="Transparent"
+                     FontSize="15"
+                     VerticalContentAlignment="Center"
+                     KeyDown="CajaTexto_KeyDown"/>
+
+            <!-- Texto de ayuda: solo se ve mientras la caja está vacía -->
+            <TextBlock Grid.Column="1"
+                       Text="{Binding TextoMarcador, ElementName=Raiz}"
+                       Foreground="#8A9099"
+                       FontSize="15"
+                       VerticalAlignment="Center"
+                       Margin="5,0,0,0"
+                       IsHitTestVisible="False">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Texto, ElementName=Raiz}" Value="">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <!-- Botón para borrar: solo se ve si hay texto -->
+            <Button Grid.Column="2"
+                    Content="&#xE711;"
+                    FontFamily="Segoe MDL2 Assets"
+                    FontSize="12"
+                    Style="{StaticResource BotonBorrar}"
+                    Click="BotonBorrar_Click"/>
+        </Grid>
+    </Border>
+</UserControl>
